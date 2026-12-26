@@ -48,11 +48,13 @@ interface HomeLogoProps {
     glitching: boolean;
     /** Show the collapsed menu-button variant instead of the logo. */
     collapsed?: boolean;
+    /** Wait this long before collapsing, e.g. while the menu items fold away first. */
+    collapseDelayMs?: number;
     className?: string;
     style?: CSSProperties;
 }
 
-const HomeLogo = ({ glitching, collapsed = false, className, style }: HomeLogoProps) => {
+const HomeLogo = ({ glitching, collapsed = false, collapseDelayMs = 0, className, style }: HomeLogoProps) => {
     const [glitchIndex, setGlitchIndex] = useState(() => Math.floor(Math.random() * SQUARES.length));
 
     // When a glitch ends, choose the square for the next one (never the same twice in a row),
@@ -90,7 +92,7 @@ const HomeLogo = ({ glitching, collapsed = false, className, style }: HomeLogoPr
                     // Hidden bars are fully transparent, so no edges peek out from behind the pair
                     opacity: collapsed && HIDDEN[i] ? 0 : 1,
                     // Stagger only while building; collapsing back happens all at once
-                    transitionDelay: collapsed ? '0ms' : `${BUILD_DELAYS_MS[i]}ms`,
+                    transitionDelay: collapsed ? `${collapseDelayMs}ms` : `${BUILD_DELAYS_MS[i]}ms`,
                 },
             ])),
             '& rect.glitch': {

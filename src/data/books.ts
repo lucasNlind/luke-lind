@@ -17,7 +17,7 @@ export const BOOKS: Book[] = [
     },
     {
         title: 'Skin In The Game',
-        author: 'Nassim Nicholas Taleb',
+        author: 'Nassim Taleb',
         review: [
             'Taleb is an absolute savage, and as much as I appreciate the way he chirps consultants and economists, his insights on risk are really eye-opening.',
             'Having skin in the game means you have something to lose, and in most cases that means you can be trusted. Consultants, on the other hand, assume low risk and high upside - an asymmetry. '
@@ -58,7 +58,7 @@ export const BOOKS: Book[] = [
     },
     {
         title: 'Antifragile',
-        author: 'Nassim Nicholas Taleb',
+        author: 'Nassim Taleb',
         review: [
             'Another banger from Taleb. This one opens your eyes to the concept of anti-fragility - which is when something thrives when exposed to uncertainty and volatility.',
             'The way he ties his concepts to the world at large and everyday life is really interesting, and I think it’s a must-read for anyone looking to understand the world just a little bit better.'

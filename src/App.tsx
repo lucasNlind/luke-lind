@@ -41,6 +41,12 @@ const bookThud = keyframes`
   40% { rotate: 0deg; }
 `;
 
+// Desktop menu timing. Opening: the logo builds, "Luke Lind" slides out, then the items fade in
+// one by one. Closing plays the same steps in reverse at the same pace (delays in ms): the items
+// fade out from Design back to Books, then the row folds up, and the logo collapses last.
+const MENU_EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
+const MENU_CLOSE_TIMING = { label: 200, group: 200, logo: 450 };
+
 // Design: the squiggle redraws itself. On hover it starts from its first 20% and draws the rest.
 // The path is about 71 units long; a dash that long with an equal gap hides whatever is
 // still "undrawn", and shrinking the offset reveals it from start to end.
@@ -99,6 +105,17 @@ function App() {
   // Desktop only: the menu sits behind a single logo button until it's opened.
   const isDesktop = useMediaQuery(theme.breakpoints.up('md'), { noSsr: true });
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  // True while the menu is folding away, so the logo waits for the items before collapsing
+  const [isMenuClosing, setIsMenuClosing] = useState(false);
+  const closeMenu = () => {
+    setIsMenuOpen(false);
+    setIsMenuClosing(true);
+  };
+  useEffect(() => {
+    if (!isMenuClosing) return;
+    const timer = window.setTimeout(() => setIsMenuClosing(false), 1000);
+    return () => window.clearTimeout(timer);
+  }, [isMenuClosing]);
   const menuTriggerRef = useRef<HTMLDivElement>(null);
   const menuGroupRef = useRef<HTMLDivElement>(null);
 
@@ -107,14 +124,14 @@ function App() {
     if (!isMenuOpen) return;
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        setIsMenuOpen(false);
+        closeMenu();
         menuTriggerRef.current?.focus();
       }
     };
     const handlePointerDown = (event: PointerEvent) => {
       const target = event.target as Node;
       if (menuTriggerRef.current?.contains(target) || menuGroupRef.current?.contains(target)) return;
-      setIsMenuOpen(false);
+      closeMenu();
     };
     document.addEventListener('keydown', handleKeyDown);
     document.addEventListener('pointerdown', handlePointerDown);
@@ -132,6 +149,7 @@ function App() {
         <HomeLogo
           glitching={isHomeHovered && (!isDesktop || isMenuOpen)}
           collapsed={isDesktop && !isMenuOpen && !isHomeHovered}
+          collapseDelayMs={isMenuClosing ? MENU_CLOSE_TIMING.logo : 0}
           style={menuIconStyle}
         />
       ),
@@ -161,6 +179,7 @@ function App() {
   ];
 
   const isTrigger = (index: number) => index === 0 && isDesktop && !isMenuOpen;
+  const itemDelay = (index: number) => isMenuOpen ? 0.18 + index * 0.05 : (menuItems.length - 1 - index) * 0.05;
 
   // Desktop: the logo opens the menu; choosing a page closes it again. Mobile: every item
   // simply switches page, as before.
@@ -170,7 +189,7 @@ function App() {
       return;
     }
     setView(item.view);
-    if (isDesktop) setIsMenuOpen(false);
+    if (isDesktop) closeMenu();
   };
 
   const renderMenuItem = (item: MenuItem, index: number) => (
@@ -200,7 +219,8 @@ function App() {
                   '@media (min-width: 900px)': {
                     opacity: isMenuOpen ? (view === item.view ? 1 : 0.5) : 0,
                     translate: isMenuOpen ? '0 0' : '-0.5rem 0',
-                    transition: `opacity 0.3s ease ${isMenuOpen ? 0.18 + index * 0.05 : 0}s, translate 0.35s cubic-bezier(0.22, 1, 0.36, 1) ${isMenuOpen ? 0.18 + index * 0.05 : 0}s, background-color 0.3s ease`,
+                    // Opening: Books first, then each item 50ms later. Closing runs in reverse.
+                    transition: `opacity 0.3s ease ${itemDelay(index)}s, translate 0.35s cubic-bezier(0.22, 1, 0.36, 1) ${itemDelay(index)}s, background-color 0.3s ease`,
                   },
                 }),
                 // Button look on hover. The padding is always there so nothing shifts on hover,
@@ -299,7 +319,7 @@ function App() {
                   // menu is open; the logo's "Luke Lind" slides out just after the logo reshapes.
                   gridTemplateColumns: { xs: view === item.view ? '1fr' : '0fr', md: isMenuOpen ? '1fr' : '0fr' },
                   opacity: { xs: view === item.view ? 1 : 0, md: isMenuOpen ? 1 : 0 },
-                  transition: { xs: 'grid-template-columns 0.3s ease, opacity 0.3s ease', md: `grid-template-columns 0.4s cubic-bezier(0.22, 1, 0.36, 1) ${isMenuOpen ? '0.1s' : '0s'}, opacity 0.3s ease ${isMenuOpen ? '0.1s' : '0s'}` },
+                  transition: { xs: 'grid-template-columns 0.3s ease, opacity 0.3s ease', md: `grid-template-columns 0.4s ${MENU_EASE} ${isMenuOpen ? 0.1 : MENU_CLOSE_TIMING.label / 1000}s, opacity 0.3s ease ${isMenuOpen ? 0.1 : MENU_CLOSE_TIMING.label / 1000}s` },
                 }}
               >
                 <Box sx={{ minWidth: 0, overflow: 'hidden' }}>
@@ -416,7 +436,7 @@ function App() {
               // Never squeeze the items: show every label whole once open
               flexShrink: 0,
               gridTemplateColumns: isMenuOpen ? '1fr' : '0fr',
-              transition: `grid-template-columns 0.45s cubic-bezier(0.22, 1, 0.36, 1) ${isMenuOpen ? '0.12s' : '0s'}`,
+              transition: `grid-template-columns 0.45s ${MENU_EASE} ${isMenuOpen ? 0.12 : MENU_CLOSE_TIMING.group / 1000}s`,
               '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
             }}
           >

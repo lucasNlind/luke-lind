@@ -85,7 +85,7 @@ export const DESIGN_CASE_STUDIES: DesignCaseStudy[] = [
         cover: {
             image: propertyShieldMark,
             alt: 'Property Shield shield-and-tree logo',
-            background: '#1e1e1e',
+            background: '#ffffff',
         },
         sections: [
             {
