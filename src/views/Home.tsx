@@ -70,10 +70,10 @@ const Home = () => {
                 Hi, I'm Luke - a founder and creative bridging form with function; work with play.
             </Typography>
             <Typography variant='body1' sx={{ m: '0 0 1rem 0' }}>
-                I traded a sensible corporate career for an opportunity to solve a critical problem in the digital real estate space. We bootstrapped profitably to $1M ARR, raised venture funding, and have grown to over 20 employees since. 
+                I traded a sensible corporate career for an opportunity to solve a real problem in the real estate industry. We bootstrapped profitably to $1M ARR, raised venture funding, and have grown to over 20 employees since. 
             </Typography>
             <Typography variant='body1' sx={{ m: '0 0 1rem 0' }}>
-                My parents have mostly recovered.
+                My parents have (mostly) recovered.
             </Typography>
             <Quote
                 text={quoteRotation[0].text}

@@ -8,7 +8,7 @@ import signatureSvg from "../assets/signature.svg?raw";
 
 // STROKE_WIDTH: line thickness, in px, for every mark.
 // DRAW_DURATION_S: how long one mark takes to draw, in seconds.
-const STROKE_WIDTH = 2;
+const STROKE_WIDTH = 1.5;
 const DRAW_DURATION_S = 0.9;
 // A short pause between strokes, like lifting the pen
 const PEN_LIFT_S = 0.25;

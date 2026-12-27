@@ -1,5 +1,6 @@
 import { RefObject, useEffect, useRef } from "react";
 import { getSprayEmitters, onSprayEmitterAdded } from "./sprayEmitters";
+import { useTheme } from "@mui/material/styles";
 
 // Mostly symbols, with some letters and digits mixed in.
 const GLYPHS = '#$%&*+=-~^:;!?/\\|<>[]{}()@#%*+=/\\<>~:;ABCDEFGHJKLMNPRSTUVWXYZ0123456789';
@@ -49,7 +50,8 @@ const EMITTER_SETTINGS = {
     // spray keeps from the content
     gap: SETTINGS.excludePadding,
     glyphs: '"',          // the characters the quote spray uses
-    opacity: 0.35,        // the quote spray is fainter than the cursor's (0 to 1)
+    // the quote spray is fainter than the cursor's (0 to 1), by color mode
+    opacity: { light: 0.9, dark: 0.35 },
 };
 
 const FONT_FAMILY = "'VT323', 'IBM Plex Mono', ui-monospace, Menlo, monospace";
@@ -125,9 +127,11 @@ interface CursorSprayProps {
  * It only runs for mouse pointers and is turned off for people who prefer reduced motion.
  */
 const CursorSpray = ({ color, accentColor, excludeRef }: CursorSprayProps) => {
+    
     const canvasRef = useRef<HTMLCanvasElement>(null);
-    const colorsRef = useRef({ color, accentColor });
-    colorsRef.current = { color, accentColor };
+    const mode = useTheme().palette.mode;
+    const colorsRef = useRef({ color, accentColor, mode });
+    colorsRef.current = { color, accentColor, mode };
 
     useEffect(() => {
         const canvas = canvasRef.current;
@@ -317,7 +321,7 @@ const CursorSpray = ({ color, accentColor, excludeRef }: CursorSprayProps) => {
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
                 ctx.fillStyle = p.isAccent ? colorsRef.current.accentColor : colorsRef.current.color;
-                ctx.globalAlpha = (p.life / p.maxLife) * EMITTER_SETTINGS.opacity;
+                ctx.globalAlpha = (p.life / p.maxLife) * EMITTER_SETTINGS.opacity[colorsRef.current.mode];
                 ctx.font = `${Math.round(p.size)}px ${FONT_FAMILY}`;
                 // Snap to a grid that starts at the edge, so whole characters line up beside it
                 const firstColumn = p.clipRight! - grid / 2;
