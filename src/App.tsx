@@ -21,7 +21,7 @@ enum View {
   DESIGN = 'DESIGN'
 }
 
-const menuIconStyle = { width: '1.25rem', height: '1.25rem', flexShrink: 0 };
+const menuIconStyle = { width: '1.1rem', height: '1.1rem', flexShrink: 0 };
 
 // The extra page in the BookOpen icon flips from the right side, across the spine, to the left.
 const pageTurn = keyframes`
@@ -40,6 +40,9 @@ const bookThud = keyframes`
   0%, 100% { rotate: 0deg; }
   40% { rotate: 0deg; }
 `;
+
+// Width of the main content column on desktop. Mobile uses 90% of the screen.
+const CONTENT_WIDTH = '38rem';
 
 // Desktop menu timing. Opening: the logo builds, "Luke Lind" slides out, then the items fade in
 // one by one. Closing plays the same steps in reverse at the same pace (delays in ms): the items
@@ -419,7 +422,9 @@ function App() {
           height: '20rem',
           display: 'flex', 
           flexDirection: 'column', 
-          width: { xs: '90%', md: '35%' },
+          // Desktop: one fixed width for every monitor (38rem = 608px, what a 1728px screen
+          // used to get). The Travel grid's photo crops are sized for this width.
+          width: { xs: '90%', md: CONTENT_WIDTH },
           margin: { xs: '2rem auto 0 auto', md: '6rem auto 0 auto' },
         }}
       >
@@ -469,6 +474,10 @@ function App() {
               sx={{ 
                 maxHeight: { xs: '75vh', md: '65vh' },
                 overflowY: 'auto',
+                // A scroll area also clips sideways. This gutter (offset by the negative margin,
+                // so text stays where it was) leaves room for hover backgrounds at the edges.
+                mx: '-0.75rem',
+                px: '0.75rem',
                 '&::-webkit-scrollbar': {
                 display: 'none'
               },

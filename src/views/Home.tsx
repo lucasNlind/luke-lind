@@ -1,7 +1,8 @@
-import { Box, Link, Typography } from "@mui/material"
+import { alpha, Box, Link, Typography } from "@mui/material"
 import { Mail } from "lucide-react";
 
 import Quote from "../components/Quote";
+import { PenSignature } from "../components/PenMarks";
 
 // Lucide dropped brand logos, so this is drawn inline in the same stroke style as its icons
 // (shapes from Lucide's former "linkedin" icon, ISC license).
@@ -69,26 +70,32 @@ const Home = () => {
                 Hi, I'm Luke - a founder and creative bridging form with function; work with play.
             </Typography>
             <Typography variant='body1' sx={{ m: '0 0 1rem 0' }}>
-                I turned down a postgrad role at McKinsey and founded a software company instead. We bootstrapped profitably to $1M ARR, raised venture funding, and have grown to over 20 employees since. 
+                I traded a sensible career path into corporate America to help solve a critical problem in the digital real estate space. We bootstrapped profitably to $1M ARR, raised venture funding, and have grown to over 20 employees since. 
             </Typography>
             <Typography variant='body1' sx={{ m: '0 0 1rem 0' }}>
-                My interests lie primarily at the intersection of design and technology, and in my free time I enjoy reading, writing music, and making fun of consultants.
+                My parents have mostly recovered.
             </Typography>
             <Quote
                 text={quoteRotation[0].text}
                 author={quoteRotation[0].author}
             />
             <Typography variant='body1' sx={{ m: '0 0 1rem 0' }}>
-                I believe one of the most important aspects of the entrepreneurial journey is community. Starting and growing a company is incredibly difficult, and it can get lonely. 
+                I thrive at the intersection of design and technology, and in my free time I enjoy reading, writing music, and taking long walks in nature.
             </Typography>
             <Typography variant='body1' sx={{ m: '0 0 1rem 0' }}>
-                We started the Atlanta Founder Residency to foster community and support founders. We invest heavily in our cohort, and host events across the city for other founders, investors, and operators.
+                I'm also deeply involved in the Atlanta startup community, and co-founded the Atlanta Founder Residency to foster community and support other founders. 
             </Typography>
             <Typography variant='body1' sx={{ m: '0 0 0.75rem 0' }}>
                 I'd love to connect with you.
             </Typography>
-            {/* The mobile bottom margin clears the 4rem fade at the bottom of the scroll area */}
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: '0.75rem', m: { xs: '1rem 0 5.5rem 0', md: '1rem 0 1rem 0' } }}>
+            {/* Signed in the pen, like the other marks on the page */}
+            <Box sx={{ m: '0.25rem 0 0.75rem 0' }}>
+                <PenSignature />
+            </Box>
+            {/* Each icon sits in a round button with the menu's hover background. The negative
+                margins pull the buttons' padding outward, so the icons line up with the text and
+                the hover circle reaches past the left edge. */}
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: '0.25rem', m: { xs: '0.5rem 0 5rem -0.5rem', md: '0.5rem 0 0.5rem -0.5rem' } }}>
                 {contactLinks.map((link) => (
                     <Link
                         key={link.label}
@@ -98,10 +105,18 @@ const Home = () => {
                         {...(link.external && { target: '_blank', rel: 'noopener noreferrer' })}
                         sx={{
                             display: 'inline-flex',
+                            p: '0.5rem',
+                            borderRadius: '50%',
                             color: 'text.primary',
                             opacity: 0.6,
-                            transition: 'opacity 0.2s ease, color 0.2s ease',
-                            '&:hover, &:focus-visible': { opacity: 1, color: 'primary.main' },
+                            WebkitTapHighlightColor: 'transparent',
+                            transition: 'opacity 0.2s ease, color 0.2s ease, background-color 0.3s ease',
+                            '&:hover, &:focus-visible': {
+                                opacity: 1,
+                                color: 'primary.main',
+                                // Same background as the menu items' hover
+                                backgroundColor: (theme) => alpha(theme.palette.grey[theme.palette.mode === 'dark' ? 800 : 100], 0.75),
+                            },
                         }}
                     >
                         {link.icon}

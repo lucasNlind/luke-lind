@@ -64,11 +64,8 @@ const CaseStudyCard = ({ study, onOpen }: { study: DesignCaseStudy; onOpen: () =
                 justifyContent: 'flex-start',
                 gap: '1.25rem',
                 width: '100%',
-                p: '1rem',
-                m: '0 -1rem',
-                boxSizing: 'content-box',
+                p: '1rem 0',
                 textAlign: 'left',
-                borderRadius: '12px',
                 '& .case-study-arrow': { transition: 'transform 0.2s ease, opacity 0.2s ease', opacity: 0.4 },
                 '&:hover, &.Mui-focusVisible': {
                     '& .case-study-arrow': { transform: 'translate(2px, -2px)', opacity: 1 },

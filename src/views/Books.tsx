@@ -1,5 +1,5 @@
 import { BOOKS } from "../data/books";
-import { Bookmark, StarHalf } from "lucide-react";
+import { BookIcon, Star } from "lucide-react";
 import { Box, Typography } from "@mui/material";
 
 import Quote from "../components/Quote";
@@ -15,7 +15,7 @@ const Book = ({ title, author, review, quote }: BookProps) => {
     return (
         <Box sx={{ display: 'flex', flexDirection: 'column' }}>
             <Box sx={{ display: 'inline-flex', alignItems: 'center', m: '0 0 1rem 0' }}>
-                <Bookmark
+                <BookIcon
                     style={{
                         width: '1.4rem',
                         height: '1.4rem',
@@ -51,7 +51,7 @@ const Books = () => {
             <Typography variant='body1' sx={{ m: '0 0 2rem 0' }}>
                 Below are some of my favorites; books that have made a significant impact on the way I think, work, and live.
             </Typography>
-            <Box sx={{ display: 'flex', flexDirection: 'column', gap: '2rem', m: '0 0 4rem 0' }}>
+            <Box sx={{ display: 'flex', flexDirection: 'column', gap: '1rem', m: '0 0 4rem 0' }}>
                 {BOOKS.map((book) => (
                     <Book
                         title={book.title}

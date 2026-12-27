@@ -12,7 +12,10 @@ export interface TravelPhoto {
 const DEFAULT_CLOUD = 'dtmra6kqg';
 
 /** Height of one grid row in px. Grid columns are about the same width. */
-export const TRAVEL_GRID_ROW_HEIGHT = 121;
+export const TRAVEL_GRID_ROW_HEIGHT = 149; // (608px column - 3 gaps of 4px) / 4 columns
+
+/** Space between grid tiles in px (the MUI ImageList default). */
+export const TRAVEL_GRID_GAP = 4;
 
 /**
  * Builds a Cloudinary URL with transformations. Cloudinary ignores query-string parameters like
@@ -28,8 +31,10 @@ const resized = (photo: TravelPhoto, width: number) => cloudinaryUrl(photo, `c_l
 
 /** A grid tile, cropped to the tile's shape around the most interesting part of the photo. */
 export const travelThumbnail = (photo: TravelPhoto, dpr: 1 | 2) => {
-    const width = TRAVEL_GRID_ROW_HEIGHT * photo.cols * dpr;
-    const height = TRAVEL_GRID_ROW_HEIGHT * photo.rows * dpr;
+    // A tile spanning several cells also covers the gaps between them
+    const span = (cells: number) => (TRAVEL_GRID_ROW_HEIGHT * cells + TRAVEL_GRID_GAP * (cells - 1)) * dpr;
+    const width = span(photo.cols);
+    const height = span(photo.rows);
     return cloudinaryUrl(photo, `c_fill,g_auto,w_${width},h_${height}`);
 };
 
