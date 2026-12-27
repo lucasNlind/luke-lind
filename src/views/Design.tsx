@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from "react";
-import { Box, ButtonBase, Chip, Divider, Typography } from "@mui/material";
+import { Box, ButtonBase, Chip, Typography } from "@mui/material";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 
 import {
     DESIGN_CASE_STUDIES,
     DesignBlock,
     DesignCaseStudy,
+    LogoVariant,
     Specimen,
     Swatch,
 } from "../data/design";
@@ -27,7 +28,10 @@ const Eyebrow = ({ children }: { children: React.ReactNode }) => (
     </Typography>
 );
 
-const Cover = ({ study, size }: { study: DesignCaseStudy; size: 'small' | 'large' }) => (
+const Cover = ({ study, size }: { study: DesignCaseStudy; size: 'small' | 'large' }) => {
+    // The page banner can use a wider logo than the card's
+    const banner = size === 'large' ? study.cover.banner : undefined;
+    return (
     <Box
         sx={{
             flexShrink: 0,
@@ -40,14 +44,81 @@ const Cover = ({ study, size }: { study: DesignCaseStudy; size: 'small' | 'large
             justifyContent: 'center',
         }}
     >
-        <Box
-            component='img'
-            src={study.cover.image}
-            alt={study.cover.alt}
-            sx={{ height: `${(size === 'small' ? 3.5 : 7) * (study.cover.logoScale ?? 1)}rem`, width: 'auto' }}
-        />
+        {banner ? (
+            <Box component='img' src={banner.image} alt={banner.alt} sx={{ width: '70%', height: 'auto' }} />
+        ) : (
+            <Box
+                component='img'
+                src={study.cover.image}
+                alt={study.cover.alt}
+                sx={{ height: `${(size === 'small' ? 3.5 : 7) * (study.cover.logoScale ?? 1)}rem`, width: 'auto' }}
+            />
+        )}
+    </Box>
+    );
+};
+
+// A tile's edge, so white tiles still show against the white page in light mode
+const tileSx = { borderRadius: '8px', border: '1px solid', borderColor: 'divider' } as const;
+
+const Caption = ({ children }: { children: string }) => (
+    <Typography variant='body2' color='text.secondary' sx={{ mt: '0.4rem', fontSize: '0.75rem', fontFamily: 'ui-monospace, Menlo, monospace' }}>
+        {children}
+    </Typography>
+);
+
+const LogoGrid = ({ logos }: { logos: LogoVariant[] }) => (
+    <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 2fr' }, gap: '1rem' }}>
+        {logos.map((logo) => (
+            <Box key={logo.label}>
+                <Box sx={{ ...tileSx, height: '9rem', bgcolor: logo.background ?? '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <Box
+                        component='img'
+                        src={logo.image}
+                        alt={logo.alt}
+                        sx={logo.shape === 'tall' ? { height: '6rem', width: 'auto' } : { width: '80%', height: 'auto' }}
+                    />
+                </Box>
+                <Caption>{logo.label}</Caption>
+            </Box>
+        ))}
     </Box>
 );
+
+// Plays on a silent loop. With reduced motion turned on it doesn't autoplay, and shows controls.
+const LoopingVideo = ({ src, label, background }: { src: string; label: string; background?: string }) => {
+    const [reducedMotion] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    // Browsers only autoplay muted video, and React doesn't reliably set the muted attribute,
+    // so mute it and start it here
+    const videoRef = useRef<HTMLVideoElement>(null);
+    useEffect(() => {
+        const video = videoRef.current;
+        if (!video || reducedMotion) return;
+        video.muted = true;
+        video.play().catch(() => {
+            // Autoplay blocked (e.g. data saver): fall back to the controls
+            video.controls = true;
+        });
+    }, [reducedMotion]);
+    return (
+        <Box>
+            <Box
+                ref={videoRef}
+                component='video'
+                src={src}
+                aria-label={label}
+                autoPlay={!reducedMotion}
+                controls={reducedMotion}
+                muted
+                loop
+                playsInline
+                preload='auto'
+                sx={{ ...tileSx, display: 'block', width: '100%', aspectRatio: '16 / 9', objectFit: 'cover', bgcolor: background ?? '#ffffff' }}
+            />
+            <Caption>{label}</Caption>
+        </Box>
+    );
+};
 
 // ---- Index ----
 
@@ -133,6 +204,20 @@ const Block = ({ block, accent }: { block: DesignBlock; accent: string }) => {
                         <Typography key={paragraph} variant='body1' sx={{ mb: '1rem' }}>{paragraph}</Typography>
                     ))}
                 </>
+            );
+        case 'logos':
+            return (
+                <Box sx={{ mb: '1.5rem' }}>
+                    <Note>{block.note}</Note>
+                    <LogoGrid logos={block.logos} />
+                </Box>
+            );
+        case 'video':
+            return (
+                <Box sx={{ mb: '1.5rem' }}>
+                    <Note>{block.note}</Note>
+                    <LoopingVideo src={block.src} label={block.label} background={block.background} />
+                </Box>
             );
         case 'swatches':
             return (

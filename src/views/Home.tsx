@@ -80,7 +80,7 @@ const Home = () => {
                 author={quoteRotation[0].author}
             />
             <Typography variant='body1' sx={{ m: '0 0 1rem 0' }}>
-                I thrive at the intersection of design and technology, and in my free time I enjoy reading, writing music, and taking long walks in nature.
+                I thrive at the intersection of design and technology, and in my free time I enjoy reading, writing music, and taking long, slow walks in nature.
             </Typography>
             <Typography variant='body1' sx={{ m: '0 0 1rem 0' }}>
                 I'm also deeply involved in the Atlanta startup community, and co-founded the Atlanta Founder Residency to foster community and support other founders. 

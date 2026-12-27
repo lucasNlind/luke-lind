@@ -1,4 +1,6 @@
 import propertyShieldMark from '../assets/design/property-shield-mark.png';
+import propertyShieldLogoLong from '../assets/design/ps-logo-long.png';
+import propertyShieldLogoVideo from '../assets/videos/ps-logo-white.mp4';
 import afrLogo from '../assets/design/afr-logo.svg';
 
 // Each design system is one case study: a card on the Design index and its own detail page.
@@ -44,7 +46,20 @@ export type DesignBlock =
     | { type: 'gradient'; label: string; swatches: Swatch[]; note?: string }
     | { type: 'list'; items: { title: string; description: string }[] }
     | { type: 'tags'; tags: string[]; note?: string }
-    | { type: 'specimen'; specimen: Specimen; note?: string };
+    | { type: 'specimen'; specimen: Specimen; note?: string }
+    | { type: 'logos'; logos: LogoVariant[]; note?: string }
+    | { type: 'video'; src: string; label: string; background?: string; note?: string };
+
+/** One version of a logo, shown on its own tile. */
+export interface LogoVariant {
+    image: string;
+    alt: string;
+    label: string;
+    /** Tile background. Defaults to white. */
+    background?: string;
+    /** Logo size on the tile: 'tall' marks are sized by height, 'wide' wordmarks by width. */
+    shape: 'tall' | 'wide';
+}
 
 export interface DesignSection {
     heading: string;
@@ -67,6 +82,8 @@ export interface DesignCaseStudy {
         background: string;
         /** Logo size relative to the default (1). Lower it for logos that read better small. */
         logoScale?: number;
+        /** A different, wider logo for the banner at the top of the case study page. */
+        banner?: { image: string; alt: string };
     };
     sections: DesignSection[];
 }
@@ -79,13 +96,14 @@ export const DESIGN_CASE_STUDIES: DesignCaseStudy[] = [
         title: 'Property Shield',
         meta: 'Design system · Storybook · Brand',
         summary:
-            'The design system behind the Property Shield dashboard: one token source for color, type, spacing and motion, a themed MUI component library documented in Storybook, and a brand built around the shield-and-tree mark.',
+            'A comprehensive brand language, design system, and component library for driving rapid, agentic frontend development at scale.',
         tags: [],
         accent: '#2878d2',
         cover: {
             image: propertyShieldMark,
             alt: 'Property Shield shield-and-tree logo',
             background: '#ffffff',
+            banner: { image: propertyShieldLogoLong, alt: 'Property Shield logo' },
         },
         sections: [
             {
@@ -94,8 +112,8 @@ export const DESIGN_CASE_STUDIES: DesignCaseStudy[] = [
                     {
                         type: 'text',
                         paragraphs: [
-                            'Property Shield helps real estate companies fight listing and rental fraud. The dashboard serves very different customers — MLSs, national brokerages, property managers, REITs and our own internal team — so the interface had to stay consistent across a large and fast-growing surface area.',
-                            'The system has two layers. Design tokens are the single source of truth for every value, and CSS variables are generated from them. A themed MUI layer turns those tokens into components, so product code never needs a hard-coded color or pixel value.',
+                            'The design system initially emerged out of necessity; a growing wave of agentic code needs strong guardrails to properly enforce taste and consistency. The main priority was to build a comprehensive component library that could be used to build consistent, high-quality interfaces.',
+                            'Our primary branding assets had been defined well before the component library, so we had a strong foundation to build upon. We branched MUI for all of our components and utilities, and chose Lucide over the native MUI icons.',
                         ],
                     },
                 ],
@@ -104,16 +122,23 @@ export const DESIGN_CASE_STUDIES: DesignCaseStudy[] = [
                 heading: 'Brand',
                 blocks: [
                     {
-                        type: 'text',
-                        paragraphs: [
-                            'The mark pairs a castle shield with a tree: protection and growth. Gold and deep blue carry through to the product, where the primary color switches between them with the color mode.',
+                        type: 'logos',
+                        logos: [
+                            { image: propertyShieldMark, alt: 'Property Shield shield-and-tree mark', label: 'Mark', shape: 'tall' },
+                            { image: propertyShieldLogoLong, alt: 'Property Shield logo with wordmark', label: 'Full logo', shape: 'wide' },
                         ],
+                    },
+                    {
+                        type: 'video',
+                        src: propertyShieldLogoVideo,
+                        label: 'Logo animation',
+                        background: '#ffffff',
                     },
                     {
                         type: 'swatches',
                         swatches: [
-                            { name: 'Shield gold', value: '#eabd23' },
-                            { name: 'Trust blue', value: '#2878d2' },
+                            { name: 'Gold', value: '#eabd23' },
+                            { name: 'Blue', value: '#2878d2' },
                         ],
                     },
                 ],
@@ -170,7 +195,7 @@ export const DESIGN_CASE_STUDIES: DesignCaseStudy[] = [
         title: 'Atlanta Founder Residency',
         meta: 'Brand · Community',
         summary:
-            'The visual identity for the Atlanta Founder Residency: a dark, editorial look built on a near-black canvas, an elegant high-contrast serif, a geometric sans and a single champagne gold accent.',
+            'The visual identity for the Atlanta Founder Residency brand.',
         tags: ['Brand identity', 'Editorial', 'Dark only', 'Typography'],
         accent: '#d7c3a0',
         cover: {
@@ -186,49 +211,7 @@ export const DESIGN_CASE_STUDIES: DesignCaseStudy[] = [
                     {
                         type: 'text',
                         paragraphs: [
-                            'Most of every screen is empty black, and that is deliberate. The identity leans on restraint: one sculptural light-on-black image, two typefaces with clear jobs, and a single accent color that is only used where it matters.',
-                            'Depth comes from 1px hairlines and slightly lifted surfaces rather than shadows, and cards keep sharp corners. Only small tokens like pills, avatars and chat bubbles are rounded.',
-                        ],
-                    },
-                    {
-                        type: 'specimen',
-                        note: 'A sample composition, built from the brand tokens.',
-                        specimen: {
-                            eyebrow: 'Atlanta · Founder Residency',
-                            headline: ['Build what ', 'matters most', '.'],
-                            lede: 'A small cohort of founders, a room to build in, and the people who have done it before.',
-                            pills: ['Key', 'Default'],
-                            button: 'Apply',
-                            colors: {
-                                background: '#000000',
-                                surface: '#0f0f0f',
-                                text: '#f2f1ec',
-                                textSoft: '#dad7d2',
-                                label: '#c9c5bd',
-                                accent: '#d7c3a0',
-                                onAccent: '#0f0f0f',
-                                line: '#6b6766',
-                            },
-                            fonts: {
-                                display: "'Cormorant Garamond', Garamond, Georgia, serif",
-                                body: "'Jost', 'Futura', system-ui, sans-serif",
-                            },
-                        },
-                    },
-                ],
-            },
-            {
-                heading: 'Principles',
-                blocks: [
-                    {
-                        type: 'list',
-                        items: [
-                            { title: 'Black does the work', description: 'Empty space is part of the composition. Nothing gets added just to fill it.' },
-                            { title: 'One accent, used sparingly', description: 'Gold marks numbers, one emphasized phrase, and the single most important card. If everything is gold, nothing is.' },
-                            { title: 'Serif speaks, sans explains', description: 'Cormorant Garamond for headlines, numerals and quotes. Jost for everything functional.' },
-                            { title: 'Hairlines, not shadows', description: 'Depth comes from 1px borders and slightly lifted surfaces.' },
-                            { title: 'Square containers, round tokens', description: 'Cards and panels have sharp corners. Only pills, avatars and chat bubbles are rounded.' },
-                            { title: 'Left-aligned', description: 'Headlines are never centered. Only diagrams and table cells center their content.' },
+                            'I wanted to create a brand that communicated exclusivity, purpose, and impact. It was built on an editorial look with a near-black canvas, an elegant high-contrast serif, a geometric sans, and a single champagne gold accent.',
                         ],
                     },
                 ],
