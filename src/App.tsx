@@ -463,7 +463,7 @@ function App() {
         </Box>
 
         {/* TITLE */}
-        <Box sx={{ display: 'flex', flexDirection: 'column', m: { xs: '4rem 0 0 0', md: '5rem 0 0 0' } }}>
+        <Box sx={{ display: 'flex', flexDirection: 'column', m: '4rem 0 0 0' }}>
           <Box sx={{ display: 'inline-flex', alignItems: 'center', m: '0 0 2rem 0' }}>
               <HomeLogo glitching={false} style={{ width: '2rem', height: '2rem', margin: '0 1.25rem 0 0' }} />
               <Typography variant='h4'>{menuItems.find(item => item.view === view)?.label}</Typography>
