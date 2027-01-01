@@ -94,6 +94,13 @@ const createAppTheme = (mode: 'light' | 'dark') => createTheme({
     palette: {
         ...sharedPalette,
         mode,
+        // A warm cream that sits well under the orange; text stays black
+        ...(mode === 'light' && {
+            background: {
+                default: '#FBF6EC',
+                paper: '#FFFCF6',
+            },
+        }),
         ...(mode === 'dark' && {
             background: {
                 default: '#1e1e1e',
